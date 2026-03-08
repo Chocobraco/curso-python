@@ -1,0 +1,19 @@
+import tkinter as tk
+
+root = tk.Tk()
+root.title("Mouse Drawing")
+root.geometry("400x400")
+
+# CREATE CANVAS
+canvas = tk.Canvas(root, width=400, height=300, bg="white")
+canvas.pack()
+
+# draw on mouse drag
+def draw(event):
+	x, y = event.x, event.y
+	canvas.create_oval(x, y, x+20, y+20, fill="red", outline="black")
+
+# rastrear movimiento del ratón:
+canvas.bind("<B1-Motion>", draw)
+
+root.mainloop()
